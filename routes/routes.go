@@ -7,8 +7,10 @@ import (
 )
 
 func SetupRoutes(app *fiber.App) {
-
 	api := app.Group("/api")
+
+	api.Post("/signup", handlers.Signup)
+	api.Post("/login", handlers.Login)
 
 	api.Get("/products", handlers.GetProducts)
 	api.Post("/products", handlers.CreateProduct)

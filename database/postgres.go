@@ -32,7 +32,6 @@ func ConnectDB() {
 		panic(err)
 	}
 
-	db.AutoMigrate(&models.Product{})
-
+db.AutoMigrate(&models.Product{}, &models.User{})
 	DB = db
 }
